@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,8 +22,13 @@
             }
         }
     </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4329166318141941"
+        crossOrigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-4329166318141941">
+    </meta>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script async src="https://docs.opencv.org/4.8.0/opencv.js" onload="onOpenCvReady();" type="text/javascript"></script>
+    <script async src="https://docs.opencv.org/4.8.0/opencv.js" onload="onOpenCvReady();"
+        type="text/javascript"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .camera-container {
@@ -35,19 +41,32 @@
             overflow: hidden;
             border-radius: 8px;
         }
+
         #video-feed {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
+
         .flash-animation {
             animation: flash 0.3s;
         }
+
         @keyframes flash {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; background-color: white; }
-            100% { opacity: 1; }
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+                background-color: white;
+            }
+
+            100% {
+                opacity: 1;
+            }
         }
+
         /* A4 Guide Overlay */
         #a4-guide {
             position: absolute;
@@ -60,15 +79,19 @@
             transition: width 0.3s, height 0.3s;
             z-index: 10;
         }
+
         #a4-guide.portrait {
             width: 70%;
             aspect-ratio: 210/297;
         }
+
         #a4-guide.landscape {
             width: 90%;
             aspect-ratio: 297/210;
         }
-        #a4-guide::before, #a4-guide::after {
+
+        #a4-guide::before,
+        #a4-guide::after {
             content: '';
             position: absolute;
             width: 20px;
@@ -76,17 +99,21 @@
             border-color: white;
             border-style: solid;
         }
+
         #a4-guide::before {
             top: -2px;
             left: -2px;
             border-width: 4px 0 0 4px;
         }
+
         #a4-guide::after {
             top: -2px;
             right: -2px;
             border-width: 4px 4px 0 0;
         }
-        .guide-corners-bottom::before, .guide-corners-bottom::after {
+
+        .guide-corners-bottom::before,
+        .guide-corners-bottom::after {
             content: '';
             position: absolute;
             width: 20px;
@@ -95,10 +122,12 @@
             border-style: solid;
             bottom: -2px;
         }
+
         .guide-corners-bottom::before {
             left: -2px;
             border-width: 0 0 4px 4px;
         }
+
         .guide-corners-bottom::after {
             right: -2px;
             border-width: 0 4px 4px 0;
@@ -110,13 +139,16 @@
             width: 100%;
             max-width: 600px;
             margin: 0 auto;
-            touch-action: none; /* Prevent scrolling while dragging */
+            touch-action: none;
+            /* Prevent scrolling while dragging */
         }
+
         #crop-image {
             width: 100%;
             display: block;
             pointer-events: none;
         }
+
         #crop-overlay {
             position: absolute;
             top: 0;
@@ -127,12 +159,15 @@
         }
     </style>
 </head>
+
 <body class="bg-gray-100 dark:bg-dark-bg dark:text-dark-text min-h-screen flex flex-col transition-colors duration-300">
     <!-- Header -->
-    <header class="bg-blue-600 dark:bg-blue-900 text-white p-4 shadow-md flex justify-between items-center transition-colors duration-300">
+    <header
+        class="bg-blue-600 dark:bg-blue-900 text-white p-4 shadow-md flex justify-between items-center transition-colors duration-300">
         <h1 class="text-xl font-bold">Scanner</h1>
         <div class="flex items-center gap-3">
-            <span id="opencv-status" class="text-xs bg-blue-700 dark:bg-blue-800 px-2 py-1 rounded text-blue-200">Carregando IA...</span>
+            <span id="opencv-status"
+                class="text-xs bg-blue-700 dark:bg-blue-800 px-2 py-1 rounded text-blue-200">Carregando IA...</span>
             <button id="theme-toggle" class="p-2 rounded-full hover:bg-white/10 transition-colors">
                 <i class="fas fa-moon dark:hidden"></i>
                 <i class="fas fa-sun hidden dark:inline text-yellow-300"></i>
@@ -142,27 +177,33 @@
 
     <!-- Main Content -->
     <main class="flex-grow p-4 flex flex-col items-center gap-6">
-        
+
         <!-- Camera Section -->
         <div id="camera-section" class="w-full flex flex-col items-center gap-4">
             <div class="camera-container shadow-lg relative border-4 border-gray-800 dark:border-gray-600">
                 <video id="video-feed" autoplay playsinline></video>
-                <div id="a4-guide" class="portrait"><div class="guide-corners-bottom"></div></div>
+                <div id="a4-guide" class="portrait">
+                    <div class="guide-corners-bottom"></div>
+                </div>
                 <canvas id="capture-canvas" class="hidden"></canvas>
                 <div class="absolute bottom-4 left-0 right-0 flex justify-center items-center gap-6">
                     <!-- Orientation Toggle -->
-                    <button id="orientation-toggle" class="bg-black/50 text-white w-10 h-10 rounded-full backdrop-blur-sm hover:bg-black/70 flex items-center justify-center transition-transform active:scale-95" title="Alternar Retrato/Paisagem">
+                    <button id="orientation-toggle"
+                        class="bg-black/50 text-white w-10 h-10 rounded-full backdrop-blur-sm hover:bg-black/70 flex items-center justify-center transition-transform active:scale-95"
+                        title="Alternar Retrato/Paisagem">
                         <i class="fas fa-arrows-alt-v"></i>
                     </button>
 
-                    <button id="capture-btn" class="bg-white/80 dark:bg-gray-800/80 rounded-full p-4 shadow-lg active:scale-95 transition-transform border-4 border-gray-300 dark:border-gray-600 backdrop-blur-sm">
+                    <button id="capture-btn"
+                        class="bg-white/80 dark:bg-gray-800/80 rounded-full p-4 shadow-lg active:scale-95 transition-transform border-4 border-gray-300 dark:border-gray-600 backdrop-blur-sm">
                         <div class="w-12 h-12 bg-red-500 rounded-full border-2 border-white dark:border-gray-800"></div>
                     </button>
-                    
+
                     <!-- Spacer to balance layout -->
                     <div class="w-10"></div>
                 </div>
-                <button id="switch-camera-btn" class="absolute top-4 right-4 bg-black/50 text-white p-2 rounded-full backdrop-blur-sm hover:bg-black/70">
+                <button id="switch-camera-btn"
+                    class="absolute top-4 right-4 bg-black/50 text-white p-2 rounded-full backdrop-blur-sm hover:bg-black/70">
                     <i class="fas fa-sync-alt"></i>
                 </button>
             </div>
@@ -174,20 +215,24 @@
 
         <!-- Crop Section -->
         <div id="crop-section" class="w-full hidden flex-col items-center gap-4">
-            <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md w-full max-w-2xl transition-colors duration-300">
+            <div
+                class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md w-full max-w-2xl transition-colors duration-300">
                 <h2 class="text-lg font-semibold mb-4 text-center text-gray-800 dark:text-white">Ajustar Bordas</h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mb-2 text-center">Arraste os círculos para os cantos do documento</p>
-                
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-2 text-center">Arraste os círculos para os cantos
+                    do documento</p>
+
                 <div class="crop-container bg-gray-900 rounded overflow-hidden">
                     <img id="crop-image" src="" alt="To Crop">
                     <canvas id="crop-overlay"></canvas>
                 </div>
 
                 <div class="flex gap-2 mt-4">
-                    <button id="confirm-crop-btn" class="flex-1 bg-blue-600 dark:bg-blue-700 text-white py-3 rounded hover:bg-blue-700 dark:hover:bg-blue-600 font-bold transition-colors">
+                    <button id="confirm-crop-btn"
+                        class="flex-1 bg-blue-600 dark:bg-blue-700 text-white py-3 rounded hover:bg-blue-700 dark:hover:bg-blue-600 font-bold transition-colors">
                         <i class="fas fa-crop-alt mr-2"></i> Confirmar Recorte
                     </button>
-                    <button id="cancel-crop-btn" class="flex-1 bg-gray-500 dark:bg-gray-600 text-white py-3 rounded hover:bg-gray-600 dark:hover:bg-gray-500 transition-colors">
+                    <button id="cancel-crop-btn"
+                        class="flex-1 bg-gray-500 dark:bg-gray-600 text-white py-3 rounded hover:bg-gray-600 dark:hover:bg-gray-500 transition-colors">
                         Cancelar
                     </button>
                 </div>
@@ -199,36 +244,49 @@
             <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md transition-colors duration-300">
                 <h2 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Editar Página</h2>
                 <div class="flex flex-col md:flex-row gap-4">
-                    <div class="relative w-full md:w-1/2 aspect-[3/4] bg-gray-200 dark:bg-gray-700 rounded overflow-hidden">
+                    <div
+                        class="relative w-full md:w-1/2 aspect-[3/4] bg-gray-200 dark:bg-gray-700 rounded overflow-hidden">
                         <img id="edit-preview" src="" class="w-full h-full object-contain" alt="Preview">
                     </div>
                     <div class="flex-1 flex flex-col gap-4">
-                        <button id="auto-enhance-btn" class="w-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700 py-2 rounded font-semibold hover:bg-indigo-200 dark:hover:bg-indigo-900 transition-colors flex items-center justify-center gap-2">
+                        <button id="auto-enhance-btn"
+                            class="w-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700 py-2 rounded font-semibold hover:bg-indigo-200 dark:hover:bg-indigo-900 transition-colors flex items-center justify-center gap-2">
                             <i class="fas fa-wand-magic-sparkles"></i> Auto Melhorar
                         </button>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Filtro</label>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Filtro</label>
                             <div class="flex gap-2">
-                                <button data-filter="original" class="filter-btn px-3 py-1 rounded border border-gray-300 dark:border-gray-600 bg-blue-50 dark:bg-blue-900 text-blue-700 dark:text-blue-200 font-medium transition-colors">Original</button>
-                                <button data-filter="grayscale" class="filter-btn px-3 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 transition-colors">P&B</button>
-                                <button data-filter="bw" class="filter-btn px-3 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 transition-colors">Alto Contraste</button>
+                                <button data-filter="original"
+                                    class="filter-btn px-3 py-1 rounded border border-gray-300 dark:border-gray-600 bg-blue-50 dark:bg-blue-900 text-blue-700 dark:text-blue-200 font-medium transition-colors">Original</button>
+                                <button data-filter="grayscale"
+                                    class="filter-btn px-3 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 transition-colors">P&B</button>
+                                <button data-filter="bw"
+                                    class="filter-btn px-3 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 transition-colors">Alto
+                                    Contraste</button>
                             </div>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Brilho</label>
-                            <input type="range" id="brightness-range" min="-100" max="100" value="0" class="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer">
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contraste</label>
-                            <input type="range" id="contrast-range" min="-100" max="100" value="0" class="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Brilho</label>
+                            <input type="range" id="brightness-range" min="-100" max="100" value="0"
+                                class="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contraste</label>
+                            <input type="range" id="contrast-range" min="-100" max="100" value="0"
+                                class="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer">
                         </div>
 
                         <div class="flex gap-2 mt-auto">
-                            <button id="save-edit-btn" class="flex-1 bg-green-600 dark:bg-green-700 text-white py-2 rounded hover:bg-green-700 dark:hover:bg-green-600 transition-colors">Salvar</button>
-                            <button id="cancel-edit-btn" class="flex-1 bg-gray-500 dark:bg-gray-600 text-white py-2 rounded hover:bg-gray-600 dark:hover:bg-gray-500 transition-colors">Cancelar</button>
+                            <button id="save-edit-btn"
+                                class="flex-1 bg-green-600 dark:bg-green-700 text-white py-2 rounded hover:bg-green-700 dark:hover:bg-green-600 transition-colors">Salvar</button>
+                            <button id="cancel-edit-btn"
+                                class="flex-1 bg-gray-500 dark:bg-gray-600 text-white py-2 rounded hover:bg-gray-600 dark:hover:bg-gray-500 transition-colors">Cancelar</button>
                         </div>
                     </div>
                 </div>
@@ -238,12 +296,15 @@
         <!-- Gallery Section -->
         <div id="gallery-section" class="w-full max-w-4xl">
             <div class="flex justify-between items-center mb-4">
-                <h2 class="text-lg font-semibold text-gray-800 dark:text-white">Páginas Digitalizadas (<span id="page-count">0</span>)</h2>
-                <button id="download-pdf-btn" class="bg-blue-600 dark:bg-blue-700 text-white px-4 py-2 rounded shadow hover:bg-blue-700 dark:hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors" disabled>
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-white">Páginas Digitalizadas (<span
+                        id="page-count">0</span>)</h2>
+                <button id="download-pdf-btn"
+                    class="bg-blue-600 dark:bg-blue-700 text-white px-4 py-2 rounded shadow hover:bg-blue-700 dark:hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    disabled>
                     <i class="fas fa-file-pdf mr-2"></i> Baixar PDF
                 </button>
             </div>
-            
+
             <div id="pages-container" class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <!-- Pages will be inserted here -->
             </div>
@@ -253,4 +314,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
